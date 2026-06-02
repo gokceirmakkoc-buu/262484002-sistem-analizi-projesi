@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://c3ps75h577ym7"]
+
+[ext_resource type="Texture2D" uid="uid://dvtewfm5hcawj" path="res://assets/game_background_1.png" id="1_7h0q2"]
+[ext_resource type="FontFile" uid="uid://dvcegil5hrbm1" path="res://assets/duraklatma/LuckiestGuy-Regular.ttf" id="2_n0vap"]
+[ext_resource type="FontFile" uid="uid://bftsm67aiclde" path="res://assets/Beach Volleyball.otf" id="3_7h0q2"]
+[ext_resource type="AudioStream" uid="uid://ci4qy0aametef" path="res://assets/song.mp3" id="3_n0vap"]
+[ext_resource type="Script" uid="uid://itfvuh0iky6o" path="res://ana_menu.gd" id="4_menu"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2rxeu"]
+texture = ExtResource("1_7h0q2")
+modulate_color = Color(0.39308554, 0.3930855, 0.39308548, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0vap"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7h0q2"]
+bg_color = Color(0, 0, 0, 0.27058825)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jhobn"]
+bg_color = Color(0.6, 0.6, 0.6, 0.15686275)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2rxeu"]
+bg_color = Color(0, 0, 0, 0.27058825)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7lff7"]
+bg_color = Color(0, 0, 0, 0.27058825)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="AnaMenu" type="Control" unique_id=1411047818]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_menu")
+
+[node name="Panel" type="Panel" parent="." unique_id=1352710290]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 647.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_2rxeu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=185269909]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.125
+offset_top = -2.0
+offset_right = 196.125
+offset_bottom = 201.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=939481531]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.9411765, 0.5764706, 0.16862746, 1)
+theme_override_fonts/font = ExtResource("2_n0vap")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_n0vap")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7h0q2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jhobn")
+text = "OYUNA BASLA"
+
+[node name="Button3" type="Button" parent="VBoxContainer" unique_id=985380577]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.9411765, 0.5764706, 0.16862746, 1)
+theme_override_fonts/font = ExtResource("2_n0vap")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_n0vap")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2rxeu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jhobn")
+text = "NASIL OYNANIR?"
+
+[node name="Button4" type="Button" parent="VBoxContainer" unique_id=1185492379]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.9411765, 0.5764706, 0.16862746, 1)
+theme_override_fonts/font = ExtResource("2_n0vap")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_n0vap")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7lff7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jhobn")
+text = "CIKIS"
+
+[node name="Label" type="Label" parent="." unique_id=729387629]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 104.0
+offset_right = 856.0
+offset_bottom = 280.0
+theme_override_fonts/font = ExtResource("3_7h0q2")
+theme_override_font_sizes/font_size = 160
+text = "Beach Volley"
+horizontal_alignment = 1
+
+[node name="menu_muzik" type="AudioStreamPlayer2D" parent="." unique_id=269766495]
+stream = ExtResource("3_n0vap")
+autoplay = true

@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://dcqlix6f8sl3n"]
+
+[ext_resource type="Texture2D" uid="uid://cog0vblh232rt" path="res://assets/duraklatma/duraklat.png" id="1_lghhb"]
+[ext_resource type="FontFile" uid="uid://dvcegil5hrbm1" path="res://assets/duraklatma/LuckiestGuy-Regular.ttf" id="2_jufyq"]
+[ext_resource type="Texture2D" uid="uid://bfh4fmp6u40b8" path="res://assets/duraklatma/devamet.png" id="3_lghhb"]
+[ext_resource type="Texture2D" uid="uid://nwqsoi6d0l2t" path="res://assets/duraklatma/ana.png" id="3_slv0i"]
+[ext_resource type="Texture2D" uid="uid://kim8vn0lvjb3" path="res://assets/duraklatma/anamenü_sari.png" id="4_55y72"]
+[ext_resource type="Texture2D" uid="uid://bhuv3vnxf5upk" path="res://assets/duraklatma/devamet_sari.png" id="4_jufyq"]
+[ext_resource type="Texture2D" uid="uid://dk1s81ohu1cbe" path="res://assets/duraklatma/tekrarbaslat.png" id="5_lhgoy"]
+[ext_resource type="Texture2D" uid="uid://fhnwrsvwqalu" path="res://assets/duraklatma/tekrarbaslat_sari.png" id="6_6sc07"]
+[ext_resource type="Texture2D" uid="uid://c42nmmfmsxddu" path="res://assets/duraklatma/cik.png" id="9_i4h3e"]
+[ext_resource type="Texture2D" uid="uid://ck32imwd7tdr3" path="res://assets/duraklatma/cik_sari.png" id="10_2yno7"]
+[ext_resource type="Script" path="res://duraklatma_menu.gd" id="11_pause"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lhgoy"]
+texture = ExtResource("1_lghhb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6sc07"]
+texture = ExtResource("3_lghhb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lghhb"]
+texture = ExtResource("4_jufyq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i4h3e"]
+texture = ExtResource("4_jufyq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2yno7"]
+texture = ExtResource("5_lhgoy")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vw5p7"]
+texture = ExtResource("6_6sc07")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wkqdd"]
+texture = ExtResource("6_6sc07")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v06ya"]
+texture = ExtResource("3_slv0i")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7t2cg"]
+load_path = "res://.godot/imported/anamenü_sari.png-3753ada4bc9d928e711af1742c65e8eb.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_el8rp"]
+texture = SubResource("CompressedTexture2D_7t2cg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ecdqn"]
+texture = ExtResource("4_55y72")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7t2cg"]
+texture = ExtResource("9_i4h3e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2ent1"]
+texture = ExtResource("10_2yno7")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0s62t"]
+texture = ExtResource("10_2yno7")
+
+[node name="Control" type="Control" unique_id=82027633]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_pause")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1883607654]
+position = Vector2(577, 321)
+
+[node name="Panel" type="Panel" parent="Camera2D" unique_id=1455465152]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.78125
+offset_top = -158.25
+offset_right = 230.78125
+offset_bottom = 158.25
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_lhgoy")
+
+[node name="Label" type="Label" parent="Camera2D/Panel" unique_id=287607621]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.216
+anchor_bottom = 0.085
+offset_left = 132.60416
+offset_top = 36.0
+offset_right = 234.23917
+offset_bottom = 43.965
+theme_override_fonts/font = ExtResource("2_jufyq")
+theme_override_font_sizes/font_size = 30
+text = "DURAKLATILDI"
+horizontal_alignment = 1
+
+[node name="devamet" type="Button" parent="Camera2D/Panel" unique_id=1983794908]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -116.0
+offset_top = -66.0
+offset_right = 127.12195
+offset_bottom = -21.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_6sc07")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lghhb")
+theme_override_styles/hover = SubResource("StyleBoxTexture_i4h3e")
+
+[node name="tekrarbaslat" type="Button" parent="Camera2D/Panel" unique_id=1526508571]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017
+anchor_top = 0.051000003
+anchor_right = 0.017
+anchor_bottom = 0.051000003
+offset_left = 105.934685
+offset_top = 126.1085
+offset_right = 349.9347
+offset_bottom = 171.1085
+theme_override_styles/normal = SubResource("StyleBoxTexture_2yno7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vw5p7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wkqdd")
+
+[node name="anamenu" type="Button" parent="Camera2D/Panel" unique_id=1820285406]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017
+anchor_top = 0.051000003
+anchor_right = 0.017
+anchor_bottom = 0.051000003
+offset_left = 106.934685
+offset_top = 175.1085
+offset_right = 350.9347
+offset_bottom = 221.1085
+theme_override_styles/normal = SubResource("StyleBoxTexture_v06ya")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_el8rp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ecdqn")
+
+[node name="cıkis" type="Button" parent="Camera2D/Panel" unique_id=307847658]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017
+anchor_top = 0.051000003
+anchor_right = 0.017
+anchor_bottom = 0.051000003
+offset_left = 106.934685
+offset_top = 225.1085
+offset_right = 350.9347
+offset_bottom = 271.1085
+theme_override_styles/normal = SubResource("StyleBoxTexture_7t2cg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2ent1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0s62t")

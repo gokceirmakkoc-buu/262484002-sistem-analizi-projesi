@@ -1,0 +1,12 @@
+#BeachVolley Bilinmesi Gerekenler:
+
+BeachVolley projesine ait dosyalar içerisinde iki ayrı klasör bulunmaktadır.
+İlk klasör olan “beach-volley”, oyunun kaynak kodlarını içermektedir. 
+Bu klasör içerisinde yer alan .gd uzantılı dosyalar, herhangi bir uygun geliştirme 
+ortamı (IDE) kullanılarak incelenebilir ve düzenlenebilir durumdadır.
+
+İkinci klasör olan “ExeDosyası” ise oyunun çalıştırılabilir sürümünü içermektedir. 
+Bu klasörde bulunan export edilmiş BeachVolley.exe dosyası çalıştırılarak oyuna doğrudan 
+erişim sağlanabilmektedir.
+
+Ayrıca proje klasörü içerisinde oyunun oynanışını gösteren bir video dosyası da yer almaktadır.

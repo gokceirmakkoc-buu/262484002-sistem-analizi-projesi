@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ds8drf1gjfij1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t83di"]
+size = Vector2(558, 64)
+
+[node name="gol2" type="Area2D" unique_id=55976065]
+collision_layer = 0
+collision_mask = 4
+monitoring = true
+monitorable = true
+priority = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1714753768]
+position = Vector2(282, 8)
+shape = SubResource("RectangleShape2D_t83di")

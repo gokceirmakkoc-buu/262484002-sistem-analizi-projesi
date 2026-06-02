@@ -1,0 +1,13 @@
+# Godot specific ignores
+.godot/
+**/beach-volley/.godot/
+beach-volley/.godot/
+
+# VS specific ignores
+.vs/
+**/[Dd]ebug/
+**/[Rr]elease/
+
+# OS specific ignores
+.DS_Store
+Thumbs.db

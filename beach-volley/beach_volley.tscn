@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://clt63r8qlblyw"]
+
+[ext_resource type="Texture2D" uid="uid://bwndhl8rv0y41" path="res://assets/bg.png" id="2_kwkdg"]
+[ext_resource type="AudioStream" uid="uid://dh1ne5ijmo6vw" path="res://assets/arkaplanses.mp3" id="2_v35yu"]
+[ext_resource type="Texture2D" uid="uid://bw6ip0x5jqvcq" path="res://assets/land.png" id="2_x45nk"]
+[ext_resource type="PackedScene" uid="uid://dhieujv3i3w1u" path="res://kadın_oyuncu.tscn" id="3_bbogi"]
+[ext_resource type="Texture2D" uid="uid://brjwadj4l32ud" path="res://assets/bulut1.png" id="4_d70en"]
+[ext_resource type="PackedScene" uid="uid://cilbqs5wpxt2w" path="res://erkekoyuncu.tscn" id="4_erkek"]
+[ext_resource type="PackedScene" uid="uid://bwxaf8gufgeq2" path="res://gol1.tscn" id="5_bbogi"]
+[ext_resource type="PackedScene" uid="uid://ds8drf1gjfij1" path="res://gol_2.tscn" id="6_vc77s"]
+[ext_resource type="Script" uid="uid://bjjmtwkk5jan1" path="res://beach_volley.gd" id="7_game"]
+[ext_resource type="AudioStream" uid="uid://bdrpf4bo2517w" path="res://assets/erkek/goal.wav" id="8_goal_sfx"]
+[ext_resource type="Texture2D" uid="uid://chgtdc2d66o3e" path="res://assets/file.png" id="9_63bjg"]
+[ext_resource type="Script" uid="uid://gkfg73k1qqaj" path="res://bulutlar_kaydir.gd" id="9_bulut"]
+[ext_resource type="Texture2D" uid="uid://bc61ck7rr5vqo" path="res://assets/skorotahtası.png" id="13_v35yu"]
+[ext_resource type="FontFile" uid="uid://2agivy08c55h" path="res://assets/DS-DIGI.TTF" id="14_v30vc"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_smq1e"]
+distance = -628.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bbogi"]
+normal = Vector2(1, 0)
+distance = -2.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vc77s"]
+normal = Vector2(-0.9999364, -0.01128278)
+distance = -1151.1792
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_63bjg"]
+radius = 9.0
+height = 286.0
+
+[node name="BeachVolley" type="Node2D" unique_id=1574305101]
+script = ExtResource("7_game")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=825864241]
+position = Vector2(576, 325)
+
+[node name="ArkaPlanMuzik" type="AudioStreamPlayer" parent="." unique_id=1233550237]
+stream = ExtResource("2_v35yu")
+volume_db = -16.421
+autoplay = true
+
+[node name="ArkaPlan" type="TextureRect" parent="." unique_id=841767032]
+offset_right = 1148.0
+offset_bottom = 648.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Arkaplan" type="Sprite2D" parent="ArkaPlan" unique_id=1572381568]
+position = Vector2(576.5, 324)
+scale = Vector2(0.68600476, 0.6822528)
+texture = ExtResource("2_kwkdg")
+
+[node name="bulutlar" type="Node2D" parent="ArkaPlan" unique_id=777001]
+z_index = 1
+script = ExtResource("9_bulut")
+
+[node name="Serit" type="Node2D" parent="ArkaPlan/bulutlar" unique_id=777002]
+
+[node name="Bulut1" type="Sprite2D" parent="ArkaPlan/bulutlar/Serit" unique_id=777003]
+position = Vector2(601, 124)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_d70en")
+
+[node name="Ada" type="Sprite2D" parent="ArkaPlan" unique_id=1986261340]
+position = Vector2(576.5, 375.5)
+scale = Vector2(0.59739584, 0.5027778)
+texture = ExtResource("2_x45nk")
+
+[node name="erkek_oyuncu" parent="." unique_id=1762945512 instance=ExtResource("4_erkek")]
+position = Vector2(14, 322)
+
+[node name="kadın_oyuncu" parent="." unique_id=1519855632 instance=ExtResource("3_bbogi")]
+position = Vector2(688, 321)
+
+[node name="Sınırlar" type="StaticBody2D" parent="." unique_id=1329534529]
+collision_mask = 6
+
+[node name="yer" type="CollisionShape2D" parent="Sınırlar" unique_id=376319015]
+shape = SubResource("WorldBoundaryShape2D_smq1e")
+
+[node name="sol" type="CollisionShape2D" parent="Sınırlar" unique_id=1420144391]
+position = Vector2(2, 9)
+shape = SubResource("WorldBoundaryShape2D_bbogi")
+
+[node name="sağ" type="CollisionShape2D" parent="Sınırlar" unique_id=1306183091]
+shape = SubResource("WorldBoundaryShape2D_vc77s")
+
+[node name="net" type="StaticBody2D" parent="." unique_id=2046118975]
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="net" unique_id=1042409243]
+texture_filter = 1
+position = Vector2(590, 550)
+shape = SubResource("CapsuleShape2D_63bjg")
+debug_color = Color(1, 1, 1, 0.41960785)
+
+[node name="TextureRect" type="TextureRect" parent="net" unique_id=239163750]
+offset_left = 568.0
+offset_top = 401.0
+offset_right = 614.0
+offset_bottom = 644.0
+texture = ExtResource("9_63bjg")
+expand_mode = 1
+
+[node name="gol1" parent="." unique_id=1275114769 instance=ExtResource("5_bbogi")]
+position = Vector2(12, 632)
+
+[node name="gol2" parent="." unique_id=55976065 instance=ExtResource("6_vc77s")]
+position = Vector2(588, 628)
+
+[node name="GolMuzik" type="AudioStreamPlayer" parent="." unique_id=1474715208]
+stream = ExtResource("8_goal_sfx")
+volume_db = -10.947
+
+[node name="Spawn0" type="Marker2D" parent="." unique_id=821231137]
+position = Vector2(591, 172)
+gizmo_extents = 45.0
+
+[node name="Spawn1" type="Marker2D" parent="." unique_id=1068389136]
+position = Vector2(366, 174)
+gizmo_extents = 45.0
+
+[node name="Spawn2" type="Marker2D" parent="." unique_id=629149544]
+position = Vector2(794, 174)
+gizmo_extents = 45.0
+
+[node name="UI" type="Control" parent="." unique_id=571811245]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 550.0
+offset_top = 26.0
+offset_right = 590.0
+offset_bottom = 66.0
+
+[node name="TextureRect" type="TextureRect" parent="UI" unique_id=285298586]
+layout_mode = 0
+offset_left = -124.0
+offset_top = -38.0
+offset_right = 183.0
+offset_bottom = 112.0
+texture = ExtResource("13_v35yu")
+expand_mode = 1
+
+[node name="Skor1" type="Label" parent="UI" unique_id=538525831]
+layout_mode = 0
+offset_left = -35.0
+offset_top = 2.0
+offset_bottom = 149.0
+theme_override_fonts/font = ExtResource("14_v30vc")
+theme_override_font_sizes/font_size = 71
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="Skor2" type="Label" parent="UI" unique_id=20842765]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 3.0
+offset_right = 99.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("14_v30vc")
+theme_override_font_sizes/font_size = 70
+text = "0"
+horizontal_alignment = 1

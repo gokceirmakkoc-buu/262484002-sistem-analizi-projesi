@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b4wgj3eok2nc2"]
+
+[ext_resource type="Texture2D" uid="uid://bdnomt8niywbp" path="res://assets/erkek/ball.png" id="1_rl3jk"]
+[ext_resource type="Script" uid="uid://dg6yhwsw7laa7" path="res://top.gd" id="1_script"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_top"]
+friction = 0.1
+bounce = 0.62
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_on2c2"]
+radius = 27.018513
+
+[node name="Top" type="RigidBody2D" unique_id=797541072 groups=["ball"]]
+z_index = 10
+collision_layer = 4
+collision_mask = 3
+mass = 0.18
+physics_material_override = SubResource("PhysicsMaterial_top")
+gravity_scale = 0.5
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+linear_damp = 0.038
+script = ExtResource("1_script")
+
+[node name="Top" type="Sprite2D" parent="." unique_id=84266986]
+scale = Vector2(0.028, 0.028)
+texture = ExtResource("1_rl3jk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=121832580]
+shape = SubResource("CircleShape2D_on2c2")
